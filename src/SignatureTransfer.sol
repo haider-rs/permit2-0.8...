@@ -86,9 +86,8 @@ contract SignatureTransfer is ISignatureTransfer, EIP712 {
         string calldata witnessTypeString,
         bytes calldata signature
     ) external {
-        _permitTransferFrom(
-            permit, transferDetails, owner, permit.hashWithWitness(witness, witnessTypeString), signature
-        );
+        bytes32 hashedWitness = permit.hashWithWitness(witness, witnessTypeString);
+        _permitTransferFrom(permit, transferDetails, owner, hashedWitness, signature);
     }
 
     /// @notice Transfers tokens using a signed permit messages
